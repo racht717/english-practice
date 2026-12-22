@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的英文口說練習</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="口說練習">
+<meta name="theme-color" content="#dfe5c6">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Instrument+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+<h1>我的英文口說練習</h1>
+<p class="tagline" lang="en">Small talk,<i><b>big</b> <em>confidence.</em></i></p>
+<div class="bar"><select id="pick" aria-label="課程"></select>
+<select id="theme" aria-label="外觀"><option value="">自動</option><option value="light">淺色</option><option value="dark">夜間</option></select></div>
+</header>
+<main>
+<section><h2>1 聽三遍（先不看文字）</h2>
+<label><small>朗讀聲音（依你的裝置而定）</small><select id="voice"></select></label>
+<div class="pair"><button data-rate="0.95">播放</button><button class="secondary" data-rate="0.75">慢速播放</button></div></section>
+<section><h2>2 記語塊和單字</h2><details><summary>打開</summary><div id="words"></div></details></section>
+<section><h2>3 默寫</h2><textarea id="dictation" rows="5" aria-label="默寫" placeholder="邊聽邊寫" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+<details><summary>對照原文</summary><p id="text" lang="en"></p></details></section>
+<section><h2>4 跟讀並錄音</h2><button id="rec">開始錄音</button><audio id="player" controls hidden></audio><small id="recMsg"></small></section>
+<section><h2>5 不看字再聽一次，然後開口</h2><p id="speak"></p></section>
+<section><h2>我的錯誤本</h2><textarea id="mistakes" rows="4" aria-label="錯誤本" placeholder="例：第三人稱忘記加 s"></textarea><small>自動儲存</small></section>
+<section><h2>練習紀錄與同步</h2>
+<p id="stats"></p>
+<small id="syncMsg" role="status"></small>
+<div class="pair"><button id="syncNow" class="secondary" hidden>立即同步</button><button id="syncOff" class="secondary" hidden>停用同步</button></div>
+<details><summary>同步設定</summary>
+<label><small>Supabase 網址</small><input id="sbUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label><small>公開金鑰（publishable key）</small><input id="sbKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+<label><small>同步碼（至少 12 個字，每台裝置填一樣的）</small><input id="sbCode" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+<div class="pair"><button id="syncGen" class="secondary">產生同步碼</button><button id="syncSave">儲存並同步</button></div>
+</details></section>
+</main>
+<script src="lessons.js"></script><script src="app.js"></script><script src="sync.js"></script>
+</body></html>
